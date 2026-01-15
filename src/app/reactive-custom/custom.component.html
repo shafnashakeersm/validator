@@ -1,0 +1,32 @@
+<h2>Reactive Form – Custom Validators</h2>
+
+<form [formGroup]="customForm" (ngSubmit)="submit()">
+
+  <input formControlName="firstName" placeholder="First Name">
+  <div *ngIf="customForm.get('firstName')?.errors?.['required']">
+    First Name is required
+  </div>
+
+  <input formControlName="lastName" placeholder="Last Name">
+
+  <input formControlName="email" placeholder="Email">
+  <div *ngIf="customForm.get('email')?.errors?.['email']">
+    Invalid email format
+  </div>
+
+  <input type="password" formControlName="password" placeholder="Password">
+  <div *ngIf="customForm.get('password')?.errors?.['minLength']">
+    Minimum 6 characters required
+  </div>
+
+  <input formControlName="address" placeholder="Address">
+  <input formControlName="city" placeholder="City">
+  <input formControlName="state" placeholder="State">
+
+  <input formControlName="contact" placeholder="Contact Number">
+  <div *ngIf="customForm.get('contact')?.errors?.['phone']">
+    Enter valid 10-digit number
+  </div>
+
+  <button type="submit">Submit</button>
+</form>
